@@ -94,24 +94,27 @@ class CubeVoid:
                 logger.debug("void colony pulse: %s", e)
         return results[:top_k]
 
-    def format_prefetch(self, results: list[tuple[CubeEntry, float]]) -> str:
+    def format_prefetch(
+        self, results: list[tuple[CubeEntry, float]], *, top_k: int = 4
+    ) -> str:
         if not results:
             return ""
+        top_k = max(1, int(top_k or 4))
         try:
             from hermescube.surface import filter_scored
 
-            results = filter_scored(results, top_k=8, re_rank=True)
+            results = filter_scored(results, top_k=top_k, re_rank=True)
         except Exception:
-            pass
+            results = results[:top_k]
         if not results:
             return ""
         try:
             from hermescube.evidence import build_evidence_packet
 
-            return build_evidence_packet(results, top_n=8, include_meta=True)
+            return build_evidence_packet(results, top_n=top_k, include_meta=True)
         except Exception:
             lines = ["[Relevant memories from past sessions:]"]
-            for entry, _score in results[:5]:
+            for entry, _score in results[:top_k]:
                 ts = entry.timestamp[:10] if entry.timestamp else "unknown"
                 layer = bio_rank.cortical_layer(entry.entry_type or "")
                 kind = colony_mod.resource_kind(

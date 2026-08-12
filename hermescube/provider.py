@@ -53,7 +53,7 @@ _ProviderBase = _HermesMemoryProvider
 DEFAULT_DIM = 256
 DEFAULT_L2_BUCKETS = 64
 DEFAULT_CHAR_LIMIT = 2200
-DEFAULT_PREFETCH_TOP_K = 10
+DEFAULT_PREFETCH_TOP_K = 4
 DEFAULT_EVOLVE_INTERVAL = 50
 DEFAULT_MEMORY_NUDGE_INTERVAL = 10
 # Batch cube writes — every N assistant turns (0 = every turn, legacy hot path)
@@ -275,6 +275,7 @@ class CubeMemoryProvider(_ProviderBase):  # type: ignore[misc,valid-type]
         self._dim = dim
         self._l2_buckets = l2_buckets
         self._char_limit = char_limit
+        self._prefetch_top_k = DEFAULT_PREFETCH_TOP_K
         self._evolve_interval = evolve_interval
         self._memory_nudge_interval = memory_nudge_interval
         self._auto_extract = auto_extract
@@ -440,6 +441,10 @@ class CubeMemoryProvider(_ProviderBase):  # type: ignore[misc,valid-type]
             )
             self._char_limit = int(
                 plugin_config.get("char_limit", self._char_limit)
+            )
+            self._prefetch_top_k = max(
+                1,
+                int(plugin_config.get("prefetch_top_k", DEFAULT_PREFETCH_TOP_K)),
             )
             self._peer_card_cadence_s = float(
                 plugin_config.get("peer_card_cadence_s", self._peer_card_cadence_s)
@@ -1380,17 +1385,18 @@ class CubeMemoryProvider(_ProviderBase):  # type: ignore[misc,valid-type]
         if cache_key in self._prefetch_cache:
             results = self._prefetch_cache[cache_key]
         else:
+            top_k = int(getattr(self, "_prefetch_top_k", DEFAULT_PREFETCH_TOP_K) or DEFAULT_PREFETCH_TOP_K)
             if self._void is not None:
                 results = self._void.recall(
                     retrieval_query,
-                    top_k=DEFAULT_PREFETCH_TOP_K,
+                    top_k=top_k,
                     beta=self._snapshot.beta,
                     centroids=self._snapshot.l2_centroids,
                 )
             else:
                 results = self._engine.query(
                     retrieval_query,
-                    top_k=DEFAULT_PREFETCH_TOP_K,
+                    top_k=top_k,
                     beta=self._snapshot.beta,
                     centroids=self._snapshot.l2_centroids,
                 )
@@ -1420,10 +1426,14 @@ class CubeMemoryProvider(_ProviderBase):  # type: ignore[misc,valid-type]
             except Exception:
                 pass
             if self._void is not None:
-                body = self._void.format_prefetch(results)
+                body = self._void.format_prefetch(
+                    results,
+                    top_k=int(getattr(self, "_prefetch_top_k", DEFAULT_PREFETCH_TOP_K) or 4),
+                )
             else:
                 lines = ["[Relevant memories from past sessions:]"]
-                for entry, _score in results[:5]:
+                top_k = int(getattr(self, "_prefetch_top_k", DEFAULT_PREFETCH_TOP_K) or 4)
+                for entry, _score in results[:top_k]:
                     ts = entry.timestamp[:10] if entry.timestamp else "unknown"
                     lines.append(f"- [{ts}] [{entry.entry_type}] {entry.description}")
                 body = "\n".join(lines)
