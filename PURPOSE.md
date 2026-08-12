@@ -97,13 +97,15 @@ New operators open the **library** first (remember + prove + doctor). Fleet is c
 6. **Chapters form** — growth-merge / dream / crystals reduce raw sprawl  
 7. **Prove when it matters** — blackbox claims on real trajectories  
 8. **Community clarity** — remember + prove + doctor in the README hero  
+9. **Lean when fat** — dense archive + `hermescube lean` keeps the live book doctrine-grade  
 
 ## Version posture
 
 Ship purpose-aligned increments. Dual `plugin.yaml` versions stay identical.  
 `hermescube update` never overwrites cube data.
 
-**0.50 direction:** name and ship the **library / chapter / Hermes-base core** story; blackbox + breathe as heart provenance; day-one surface stays thin.
+**0.51 direction:** lean live book + dense cold archive; keep library story; day-one surface stays thin.  
+**0.50 direction:** name and ship the **library / chapter / Hermes-base core** story; blackbox + breathe as heart provenance.
 
 ### Historical layers (compressed)
 

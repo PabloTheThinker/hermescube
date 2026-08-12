@@ -1,3 +1,22 @@
+## [0.51.0] — 2026-08-12 — Lean live book
+
+### Added
+- `hermescube lean` — rebuild small live `memory.cube` from dense export (drop superseded/noise)
+- `hermescube.lean` module — keep rules, caps, safe backup swap
+- docs/LEAN.md — operator runbook (dense → plan → apply → verify)
+
+### Why
+- Fat books (~85k mostly superseded + float64 vectors) stall hygiene and dominate disk
+- Dense export remains full cold text; live book stays doctrine-grade
+
+### Ops
+```bash
+hermescube dense export
+hermescube lean           # plan
+hermescube lean --apply   # backup + swap
+hermescube info && hermescube query "…"
+```
+
 ## [2026-08-01] — README hero: library hall, title only HERMESCUBE
 
 ### Changed

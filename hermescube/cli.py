@@ -464,6 +464,26 @@ def main(argv: list[str] | None = None) -> int:
     p_hyg.add_argument("--dry-run", action="store_true")
     p_hyg.add_argument("--json", action="store_true")
 
+    p_lean = sub.add_parser(
+        "lean",
+        help="Rebuild a small live book from dense export (drop superseded/noise)",
+    )
+    p_lean.add_argument("--hermes-home", default=None)
+    p_lean.add_argument(
+        "--dense",
+        default=None,
+        help="Dense archive path (default: memories/memory.dense.jsonl.gz)",
+    )
+    p_lean.add_argument(
+        "--apply",
+        action="store_true",
+        help="Rebuild and swap live memory.cube (default is plan/dry-run)",
+    )
+    p_lean.add_argument("--json", action="store_true")
+    p_lean.add_argument("--max-traits", type=int, default=800)
+    p_lean.add_argument("--max-landmarks", type=int, default=2500)
+    p_lean.add_argument("--max-relationships", type=int, default=400)
+
     # update — pull + reinstall into user Hermes home (like hermes plugins update)
     p_up = sub.add_parser(
         "update",
@@ -787,6 +807,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_doctor(args)
     if args.command == "hygiene":
         return cmd_hygiene(args)
+    if args.command == "lean":
+        return cmd_lean(args)
     if args.command == "update":
         return cmd_update(args)
     if args.command == "hive":
@@ -1831,6 +1853,45 @@ def cmd_hygiene(args: argparse.Namespace) -> int:
             f"cube={cube_r} journey_removed={jour.get('removed')}"
         )
     return 0
+
+
+def cmd_lean(args: argparse.Namespace) -> int:
+    """Plan or apply lean rebuild from dense export (library size / recall focus)."""
+    import json
+
+    from hermescube.lean import lean_rebuild
+
+    result = lean_rebuild(
+        hermes_home=args.hermes_home,
+        dense_path=args.dense,
+        dry_run=not bool(args.apply),
+        max_traits=int(args.max_traits),
+        max_landmarks=int(args.max_landmarks),
+        max_relationships=int(args.max_relationships),
+    )
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    else:
+        if not result.get("ok"):
+            print(result.get("error") or result)
+            return 1
+        if result.get("dry_run"):
+            print(
+                f"lean plan: scanned={result.get('scanned')} "
+                f"keepers={result.get('keepers')} "
+                f"live_bytes={result.get('live_bytes_before')} "
+                f"types={result.get('types')}"
+            )
+            print("next: hermescube dense export   # if dense missing/stale")
+            print("then: hermescube lean --apply")
+        else:
+            print(
+                f"lean applied: entries={result.get('live_entries')} "
+                f"bytes={result.get('live_bytes_after')} "
+                f"backup={result.get('backup')}"
+            )
+            print("verify: hermescube info && hermescube query \"…\"")
+    return 0 if result.get("ok") else 1
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:

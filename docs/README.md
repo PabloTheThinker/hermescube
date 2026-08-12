@@ -10,6 +10,7 @@ Maintainers: [PURPOSE.md](../PURPOSE.md) · **[ARCHITECTURE.md](ARCHITECTURE.md)
 | **What Cube is (library / chapters)** | **[ABOUT.md](../ABOUT.md)** · [PURPOSE.md](../PURPOSE.md) |
 | **Whole-project blueprint** | **[ARCHITECTURE.md](ARCHITECTURE.md)** |
 | Install & daily use | [USER_GUIDE.md](USER_GUIDE.md) · [DAY_TO_DAY.md](DAY_TO_DAY.md) · **[CLI.md](CLI.md)** |
+| **Lean fat books** | **[LEAN.md](LEAN.md)** · `hermescube dense` + `hermescube lean` |
 | **Prove runs (blackbox heart)** | **[BLACKBOX.md](BLACKBOX.md)** |
 | **Safe locks (identity ark)** | **[CHECKPOINT.md](CHECKPOINT.md)** |
 | **Security / isolation** | **[SECURITY.md](SECURITY.md)** |
