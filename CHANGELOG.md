@@ -1,3 +1,9 @@
+## [0.51.1] — 2026-08-12 — Prefetch top_k
+
+### Fixed
+- Prefetch now honors `plugins.hermescube.prefetch_top_k` (default **4**)
+- `CubeVoid.format_prefetch` uses the same top_k (was hard-coded 8)
+
 ## [0.51.0] — 2026-08-12 — Lean live book
 
 ### Added
