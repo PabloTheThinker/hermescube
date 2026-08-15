@@ -65,6 +65,10 @@ hermescube info && hermescube query "…"
 
 ## [Unreleased]
 
+### Remove mistaken J-space / Hermespace production playbook
+- Deleted `docs/HERMESPACE_PRODUCTION.md` (and prior `JSPACE_PRODUCTION.md` rename) — Anthropic Jacobian-lens / J-space production doc was added in error
+- Scrubbed playbook links from ABOUT, PURPOSE, README, ARCHITECTURE, CODEMAP, HERMESPACE, docs index
+
 ### Low-friction recall + flow
 - `surface.py` filter on HAR query/prefetch (no DOT/superseded/test handoffs)
 - Doctrine-first re-rank; `hermescube hygiene` capped; docs/FLOW.md
