@@ -1,3 +1,10 @@
+## [0.51.3] — 2026-08-15 — Config load without PyYAML
+
+### Fixed
+- `test-no-numpy` CI: doctor `hot_path` + `prefetch_top_k` from config when PyYAML is absent
+- `framework.config.safe_load_yaml` — PyYAML preferred, stdlib indent-map subset fallback
+- `doctor` and `load_plugin_config` use the shared loader (plugin.yaml version read too)
+
 ## [0.51.2] — 2026-08-15 — Doctor hot_path + generic isolation
 
 ### Fixed / improved

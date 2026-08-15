@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hermescube"
-version = "0.51.2"
+version = "0.51.3"
 description = "Library under Hermes — local deep-memory book + CLI for any Hermes agent home"
 license = {text = "MIT"}
 requires-python = ">=3.11"
