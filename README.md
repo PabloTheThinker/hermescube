@@ -13,7 +13,7 @@
   <a href="https://github.com/PabloTheThinker/hermescube/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-34D058?style=for-the-badge" alt="CI"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-blue?style=for-the-badge" alt="Python 3.11+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/version-0.50.0-informational?style=for-the-badge" alt="0.50.0">
+  <img src="https://img.shields.io/badge/version-0.51.1-informational?style=for-the-badge" alt="0.51.1">
 </p>
 
 **HermesCube is the core deep-memory of a Hermes base** — a local **library** that keeps years of agent life and compresses it into **chapters (arcs)**, not a second chatbot and not a cloud memory SaaS.

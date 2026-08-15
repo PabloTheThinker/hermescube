@@ -210,7 +210,7 @@ update all three functions together.
 
 1. Update `__version__` in `hermescube/__init__.py`
 2. Update `version` in `pyproject.toml`
-3. Update `version` in `plugin/plugin.yaml`
+3. Update `version` in **both** root `plugin.yaml` and `plugin/plugin.yaml` (must stay identical)
 4. Move `[Unreleased]` section to a dated release in `CHANGELOG.md`
 5. Tag the release: `git tag v0.3.0`
 6. Push: `git push --tags`

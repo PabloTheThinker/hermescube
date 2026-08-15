@@ -1,6 +1,6 @@
 # Architecture Blueprint — HermesCube
 
-**Status:** living blueprint (v0.50 — library / Hermes-base core)  
+**Status:** living blueprint (v0.51.1 — library / Hermes-base core)  
 **Audience:** maintainers, agents, and Hermespace integrators  
 **Companions:** [PURPOSE.md](../PURPOSE.md) · [ABOUT.md](../ABOUT.md) · [CODEMAP.md](CODEMAP.md) · [SPEC.md](SPEC.md) · [ANATOMY.md](ANATOMY.md) · [HERMESPACE.md](HERMESPACE.md) · [BLACKBOX.md](BLACKBOX.md)
 
