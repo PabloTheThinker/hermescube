@@ -11,7 +11,7 @@
 | Secrets | Never pack `.env` / `auth.json` / keys into checkpoints |
 | Secret scan | Text files scanned before ark pack / restore |
 | Permissions | `hermescube security harden` → 0700 vaults, 0600 books & identity |
-| Git tree | `scripts/check_isolation.sh` — no operator paths / live cubes in repo |
+| Git tree | `scripts/check_isolation.sh` — generic home-path needles + no live cubes (never house hostnames) |
 
 ## CLI
 

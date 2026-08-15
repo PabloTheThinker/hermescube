@@ -1,6 +1,6 @@
 name: hermescube
 manifest_version: 1
-version: "0.51.1"
+version: "0.51.2"
 description: >-
   Local deep-memory warehouse for Hermes Agent — HAR retrieval, Cuboasis
   governance, living growth, auto-bootstrap + operate/import skills, optional

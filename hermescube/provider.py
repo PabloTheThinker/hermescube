@@ -11,7 +11,7 @@ Usage:
     from hermescube.provider import CubeMemoryProvider
 
     provider = CubeMemoryProvider()
-    provider.initialize(session_id="abc123", hermes_home="/home/user/.hermes")
+    provider.initialize(session_id="abc123", hermes_home="~/.hermes")
     results = provider.prefetch("what did we discuss about memory?")
     provider.sync_turn(user_msg, assistant_msg, session_id="abc123")
 """

@@ -1929,9 +1929,20 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             print(f"  config parse error: {e}")
     print(f"  memory.provider: {provider or '(unset)'}")
     if plugin_cfg:
+        # Dense hot-path surface (everyday usefulness > deep organ dump)
+        pref_k = plugin_cfg.get("prefetch_top_k", 4)
+        pref_on = plugin_cfg.get("prefetch_enabled", True)
+        lean_on = plugin_cfg.get("lean", False)
+        pref_to = plugin_cfg.get("prefetch_timeout_s", "(default)")
         print(
             f"  plugins.hermescube: policy={plugin_cfg.get('memory_policy', '(unset)')} "
             f"auto_extract={plugin_cfg.get('auto_extract', '(unset)')}"
+        )
+        print(
+            f"  hot_path: prefetch={pref_on} top_k={pref_k} "
+            f"timeout_s={pref_to} lean={lean_on} "
+            f"char_limit={plugin_cfg.get('char_limit', '(default)')} "
+            f"sync_turn_interval={plugin_cfg.get('sync_turn_interval', '(default)')}"
         )
     try:
         import hermescube
@@ -1995,6 +2006,13 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                     f"vectors≈{dens.get('vector_share_pct')}% "
                     f"→ {dens.get('recommendation')}"
                 )
+                rec = str(dens.get("recommendation") or "")
+                n_ent = int(dens.get("entries") or 0)
+                if "lean" in rec.lower() or n_ent >= 5000:
+                    print(
+                        "  next: hermescube dense export && "
+                        "hermescube lean && hermescube lean --apply"
+                    )
             except Exception as e:
                 print(f"  density: n/a ({e})")
             try:

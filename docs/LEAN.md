@@ -75,6 +75,14 @@ Or re-import from dense via future tooling / second lean from older dense.
 | Dense archive | — | ~3.2 MB |
 | Query | works | doctrine hits |
 
+## Doctor
+
+`hermescube doctor` surfaces hot-path knobs (`prefetch_top_k`, `lean`, …) and, when density says vectors dominate (or entries ≥ 5k), prints the lean next step:
+
+```bash
+hermescube dense export && hermescube lean && hermescube lean --apply
+```
+
 ## Related
 
 PURPOSE success metrics (hot path + chapters) · CLI.md · dense · surface filter

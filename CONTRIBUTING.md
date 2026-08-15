@@ -36,7 +36,7 @@ hermes plugins install PabloTheThinker/hermescube
 
 | Allowed in **git repo** | Forbidden in **git repo** |
 |-------------------------|---------------------------|
-| Library code, tests, public docs, benches *scripts* | Any operator home paths (`/home/ilo`, `~/.ilo`, …) |
+| Library code, tests, public docs, benches *scripts* | Absolute operator homes (`/home/<user>`, `/Users/<user>`, `~/.ilo/…`) |
 | Synthetic fixtures under `tests/` | Live `memory.cube`, `engram_net.json`, `yield_gradient.json`, journey ledgers |
 | Generic examples using `$HERMES_HOME` | Personal MEMORY.md, client names, Tailscale, secrets |
 | Lab *results* only if scrubbed/public | ILO/Vektra internal ops dumps |

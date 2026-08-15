@@ -1,3 +1,12 @@
+## [0.51.2] — 2026-08-15 — Doctor hot_path + generic isolation
+
+### Fixed / improved
+- `hermescube doctor` prints dense **hot_path** line (`prefetch` · `top_k` · `lean` · `char_limit` · `sync_turn_interval`)
+- Fat-book density recommendation points at **dense export → lean** (not dense-only)
+- Doctor emits `next: dense export && lean && lean --apply` when vectors dominate or entries ≥ 5k
+- `scripts/check_isolation.sh` uses **GENERIC** home-path needles only (no house hostnames)
+- Tests: `test_check_isolation.py`, `test_prefetch_doctor_usefulness.py` (covers missing `prefetch_top_k` lock)
+
 ## [0.51.1] — 2026-08-12 — Prefetch top_k
 
 ### Fixed

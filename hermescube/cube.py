@@ -448,8 +448,9 @@ class CubeFile:
             else 0.0,
             "vector_share_pct": round(100.0 * (vec_b / total), 2) if total else 0.0,
             "recommendation": (
-                "vectors dominate disk — keep live .cube for recall; "
-                "run `hermescube dense` for portable text backup / ship"
+                "vectors dominate disk — dense export then "
+                "`hermescube lean` (plan) / `lean --apply` when noise is high; "
+                "dense stays cold archive"
                 if total and vec_b > (text_b + data_b) * 2
                 else "density healthy for live recall"
             ),

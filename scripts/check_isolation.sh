@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Fail if HermesCube git tree contains operator pollution or live memory artifacts.
+# Needles are GENERIC only — never bake a specific operator hostname or home user
+# into this script (that would re-pollute the public tree with house names).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -15,17 +17,34 @@ if git ls-files | grep -E '\.(cube)$|memory\.cube|engram_net\.json|yield_gradien
   fail=1
 fi
 
-# Absolute operator paths / personal hosts in tracked non-binary files
-# (allow this script and docs that mention the pattern as forbidden)
-hits=$(git grep -nE '/home/ilo|/home/pablothethinker|\.ilo/brain|parallax\.local' -- \
+# Absolute operator home paths (POSIX + macOS). Generic class only.
+# Excludes: this script, scrub source, scrub tests, and docs that teach the rule.
+hits=$(git grep -nE '/home/[a-zA-Z0-9._-]+|/Users/[a-zA-Z0-9._-]+' -- \
   ':(exclude)scripts/check_isolation.sh' \
   ':(exclude)CONTRIBUTING.md' \
+  ':(exclude)docs/SECURITY.md' \
+  ':(exclude)hermescube/trajectory.py' \
+  ':(exclude)tests/test_trajectory.py' \
   ':(exclude)**/*.png' \
   ':(exclude)**/*.jpg' \
   2>/dev/null || true)
 if [[ -n "${hits}" ]]; then
-  echo "FAIL: operator absolute paths in tracked files:"
+  echo "FAIL: operator absolute home paths in tracked files:"
   echo "$hits"
+  fail=1
+fi
+
+# Private agent-home style paths (generic). Allow docs that name the pattern.
+hits_priv=$(git grep -nE '(^|[^A-Za-z0-9_])~/?\.ilo/|(^|[^A-Za-z0-9_])\.ilo/brain' -- \
+  ':(exclude)scripts/check_isolation.sh' \
+  ':(exclude)CONTRIBUTING.md' \
+  ':(exclude)docs/SECURITY.md' \
+  ':(exclude)**/*.png' \
+  ':(exclude)**/*.jpg' \
+  2>/dev/null || true)
+if [[ -n "${hits_priv}" ]]; then
+  echo "FAIL: private agent-home paths in tracked files:"
+  echo "$hits_priv"
   fail=1
 fi
 
