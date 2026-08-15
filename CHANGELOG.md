@@ -65,6 +65,9 @@ hermescube info && hermescube query "…"
 
 ## [Unreleased]
 
+### Fixed
+- PyYAML is a runtime dependency so bare / no-numpy installs can read `config.yaml` and `plugin.yaml` (doctor hot_path, prefetch_top_k)
+
 ### Low-friction recall + flow
 - `surface.py` filter on HAR query/prefetch (no DOT/superseded/test handoffs)
 - Doctrine-first re-rank; `hermescube hygiene` capped; docs/FLOW.md
