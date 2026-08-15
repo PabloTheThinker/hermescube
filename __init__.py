@@ -26,6 +26,21 @@ logger = logging.getLogger(__name__)
 _ROOT = Path(__file__).resolve().parent
 
 
+def _read_package_version() -> str:
+    """Single source: hermescube/__init__.py — works when this file is the top-level module."""
+    init = _ROOT / "hermescube" / "__init__.py"
+    if init.is_file():
+        import re
+
+        m = re.search(r'^__version__\s*=\s*["\']([^"\']+)["\']', init.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    return "0.0.0"
+
+
+__version__ = _read_package_version()
+
+
 def _ensure_import_path() -> None:
     """Make the hermescube package importable from a full-repo plugin clone."""
     root = str(_ROOT)
