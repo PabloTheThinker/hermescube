@@ -1921,10 +1921,14 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     plugin_cfg: dict = {}
     if cfg.is_file():
         try:
-            import yaml
-            c = yaml.safe_load(cfg.read_text()) or {}
+            from hermescube.framework.config import safe_load_yaml
+            c = safe_load_yaml(cfg.read_text(encoding="utf-8-sig")) or {}
+            if not isinstance(c, dict):
+                c = {}
             provider = (c.get("memory") or {}).get("provider")
             plugin_cfg = ((c.get("plugins") or {}).get("hermescube") or {})
+            if not isinstance(plugin_cfg, dict):
+                plugin_cfg = {}
         except Exception as e:
             print(f"  config parse error: {e}")
     print(f"  memory.provider: {provider or '(unset)'}")
@@ -1953,9 +1957,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             man = plugin / "plugin" / "plugin.yaml"
         if man.is_file():
             try:
-                import yaml
+                from hermescube.framework.config import safe_load_yaml
 
-                mv = str((yaml.safe_load(man.read_text()) or {}).get("version") or "")
+                mv = str((safe_load_yaml(man.read_text(encoding="utf-8-sig")) or {}).get("version") or "")
                 if mv and mv != hermescube.__version__:
                     print(
                         f"  ! version skew: package={hermescube.__version__} "

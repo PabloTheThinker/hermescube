@@ -913,15 +913,25 @@ class CubeMemoryProvider(_ProviderBase):  # type: ignore[misc,valid-type]
         """
         config_path = Path(hermes_home) / "config.yaml"
         try:
-            import yaml
+            from hermescube.framework.config import safe_load_yaml
+
             existing: dict[str, Any] = {}
             if config_path.exists():
                 with open(config_path, encoding="utf-8-sig") as f:
-                    existing = yaml.safe_load(f) or {}
+                    loaded = safe_load_yaml(f.read()) or {}
+                    existing = loaded if isinstance(loaded, dict) else {}
             existing.setdefault("plugins", {})
+            if not isinstance(existing.get("plugins"), dict):
+                existing["plugins"] = {}
             existing["plugins"]["hermescube"] = values
-            with open(config_path, "w", encoding="utf-8") as f:
-                yaml.dump(existing, f, default_flow_style=False)
+            try:
+                import yaml  # type: ignore
+
+                with open(config_path, "w", encoding="utf-8") as f:
+                    yaml.dump(existing, f, default_flow_style=False)
+            except ImportError:
+                # No PyYAML: keep JSON side-car (load path already has yaml subset)
+                raise
         except Exception as e:
             logger.warning("could not write config.yaml: %s", e)
             # Fallback: write to hermescube.json in memories dir
